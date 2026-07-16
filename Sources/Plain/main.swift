@@ -88,11 +88,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate {
         let fixedFrame = savedFixedFrame()
         panel = NSPanel(
             contentRect: fixedFrame ?? NSRect(x: 0, y: 0, width: 440, height: 260),
-            styleMask: [.titled, .closable, .resizable, .nonactivatingPanel],
+            styleMask: [.titled, .closable, .resizable],
             backing: .buffered,
             defer: false
         )
-        panel.title = "Plain"
+        panel.title = "plain"
         panel.titleVisibility = .visible
         panel.titlebarAppearsTransparent = false
         panel.isReleasedWhenClosed = false
@@ -276,7 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate {
         scrollView.hasVerticalScroller = !isAutoSize
         // Keep resize handles available in both modes. Beginning a manual resize
         // changes auto-size into fixed/scrolling mode (see windowWillStartLiveResize).
-        panel.styleMask = [.titled, .closable, .resizable, .nonactivatingPanel]
+        panel.styleMask = [.titled, .closable, .resizable]
         if isAutoSize {
             resizeToFit(animated: animated)
         } else if let frame = savedFixedFrame() {
